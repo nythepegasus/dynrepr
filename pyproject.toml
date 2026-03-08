@@ -1,0 +1,40 @@
+[project]
+name = "dynrepr"
+version = "1.0.0"
+requires-python = ">=3.8"
+authors = [
+  {name = "nythepegasus", email = "me@nythepegas.us"}
+]
+maintainers = [
+  {name = "nythepegasus", email = "me@nythepegas.us"}
+]
+description = "Decorator factory to help create class __repr__ functions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Utilities",
+  "Typing :: Typed",
+]
+
+[dependency-groups]
+coverage = [
+  "coverage[toml]"
+]
+
+[tool.coverage.report]
+exclude_also = [
+  "del fails",
+  "(class|def).*: pass"
+]
+
+[project.urls]
+Repository = "https://github.com/nythepegasus/dynrepr.git"
+"Bug Tracker" = "https://github.com/nythepegasus/dynrepr/issues"

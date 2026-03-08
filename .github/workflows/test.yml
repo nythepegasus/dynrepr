@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  workflow_call:
+  push:
+    branches:
+      - '**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.base_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Install Python
+        run: uv python install
+      - name: Install project
+        run: uv sync --locked --all-extras --dev --group coverage
+      - name: Test
+        run: |
+          uv run coverage run --branch -m unittest
+          echo "## Test Coverage Results" | tee -a "$GITHUB_STEP_SUMMARY"
+          uv run coverage report --format=markdown -m | tee -a "$GITHUB_STEP_SUMMARY"
+
